@@ -22,6 +22,8 @@ app = Flask(__name__)
 
 LAB_ORIGINS = {o.strip() for o in os.getenv(
     "LAB_ORIGINS", "https://game-lab-oj9t.onrender.com").split(",") if o.strip()}
+# KUMA MUSIC 公式サイト（/jukebox/・/gacha/ など）と旧ジュークボックスのアドレスは常に許可
+LAB_ORIGINS |= {"https://kuma-music.onrender.com", "https://kuma-jukebox.onrender.com"}
 ID_CHARS = set(string.ascii_lowercase + string.digits + "-")
 HASH_KEY = "lab:plays"
 MAX_GAMES = 200
